@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { CANAL, DIKE_H, FIELD, PATH, onBridge, plotAt, type Plot } from './layout';
 import { toonRamp } from './world';
+import { Farmer } from './farmer';
 
 /**
  * Placeholder farmer "Anh Hai Lúa" built from primitives in the character's
@@ -18,6 +19,8 @@ export class Player {
   velocity = new THREE.Vector3();
   heading = Math.PI;
   distance = 0;
+  digging = false;
+  private farmer = new Farmer();
 
   constructor() {
     const ramp = toonRamp();
@@ -86,6 +89,17 @@ export class Player {
       if ((o as THREE.Mesh).isMesh) o.castShadow = true;
     });
     this.root.position.set(0, DIKE_H, 24);
+
+    // Swap the primitive placeholder for the rigged model once it has loaded.
+    this.root.add(this.farmer.root);
+    this.farmer.root.visible = false;
+    this.farmer
+      .load(import.meta.env.BASE_URL + 'models/')
+      .then(() => {
+        this.body.visible = false;
+        this.farmer.root.visible = true;
+      })
+      .catch((e) => console.warn('Không tải được mô hình nông dân, dùng khối tạm', e));
     this.root.rotation.y = this.heading;
   }
 
@@ -103,7 +117,7 @@ export class Player {
     const inPlot = !!plotAt(plots, pos.x, pos.z);
     const speed = (run ? 6.5 : 3.2) * (inPlot ? 0.6 : 1);
     const target = new THREE.Vector3();
-    if (input.lengthSq() > 0) {
+    if (input.lengthSq() > 0 && !this.digging) {
       const dir = input.clone().normalize();
       // Camera-relative movement: forward is where the camera looks.
       const fx = -Math.sin(camYaw);
@@ -131,6 +145,11 @@ export class Player {
       d = Math.atan2(Math.sin(d), Math.cos(d));
       this.heading += d * (1 - Math.exp(-dt * 12));
       this.root.rotation.y = this.heading;
+    }
+
+    if (this.farmer.ready) {
+      this.farmer.update(dt, v, this.digging);
+      return;
     }
 
     // Walk cycle driven by distance travelled, idle breathing when still.
