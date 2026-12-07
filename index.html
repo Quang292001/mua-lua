@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mùa Lúa</title>
+    <meta name="claude:search" content="Bản thử game 3D trồng lúa trên web: một cánh đồng lúa rộng đung đưa theo gió, kênh nước, hàng cau và chu kỳ ngày đêm bốn buổi. Người chơi điều khiển anh nông dân đội nón lá bằng bàn phím và chuột, với HUD kiểu sổ tay nông dân. Giống game nông trại thư giãn kiểu Ghibli." />
+    <link rel="icon" href="icons/non-la.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Mali:wght@500&family=Nunito:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <div id="hud">
+      <!-- Top left: day / time card -->
+      <div class="card day-card">
+        <div class="day-icon" id="day-icon"></div>
+        <div>
+          <div class="day-title">Ngày 12 · Mùa mưa</div>
+          <div class="day-sub" id="day-sub">17:30 · Chiều, nắng nhẹ</div>
+          <div class="time-buttons">
+            <button data-hour="6.6">Sáng</button>
+            <button data-hour="12">Trưa</button>
+            <button data-hour="17.4">Chiều</button>
+            <button data-hour="21.5">Đêm</button>
+            <button id="speed" title="Tua nhanh thời gian (T)">⏩</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top right: resources + minimap -->
+      <div class="top-right">
+        <div class="chips">
+          <div class="chip"><span class="coin">₫</span><b>1.250</b></div>
+          <div class="chip">
+            <svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="#3B2F2A" stroke-width="2" stroke-linejoin="round">
+              <path d="M13 9 Q20 6 27 9 L25 13 Q31 19 30 28 Q29 35 20 35 Q11 35 10 28 Q9 19 15 13 Z" fill="#E8CF86" />
+              <path d="M15 13 Q20 15 25 13" />
+            </svg>
+            <b>12 bao</b>
+          </div>
+          <div class="chip"><img src="icons/cuon-rom.svg" alt="" /><b>4 cuộn</b></div>
+        </div>
+        <canvas id="minimap" width="250" height="250"></canvas>
+      </div>
+
+      <!-- Interaction prompt -->
+      <div class="prompt" id="prompt">
+        <kbd>E</kbd>
+        <div>
+          <div class="prompt-text" id="prompt-text">Nhấn giữ để đào kênh</div>
+          <div class="bar"><div class="bar-fill" id="prompt-bar"></div></div>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div>
+
+      <!-- Bottom left: hotbar -->
+      <div class="hotbar" id="hotbar"></div>
+
+      <!-- Bottom right: today's tasks -->
+      <div class="card notebook tasks">
+        <div class="tasks-title">Việc hôm nay</div>
+        <label><input type="checkbox" id="task-walk" disabled /> Đi dạo một vòng cánh đồng <span id="walk-m">(0/150 m)</span></label>
+        <label><input type="checkbox" disabled /> Mở cống ruộng 6 cho nước vào</label>
+        <label><input type="checkbox" disabled /> Bán 3 bao lúa ở chợ</label>
+      </div>
+
+      <div class="help" id="help">
+        <b>WASD</b> đi · <b>Shift</b> chạy · <b>Kéo chuột</b> xoay camera · <b>Lăn chuột</b> zoom · <b>1–5</b> công cụ ·
+        <b>T</b> tua giờ · <b>H</b> ẩn/hiện HUD
+      </div>
+    </div>
+
+    <div id="loading">Đang gieo mạ…</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
