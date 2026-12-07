@@ -190,6 +190,7 @@ function updateInteraction(dt: number) {
   const besideCanal = x > CANAL.x1 && x < CANAL.x1 + 2.2 && !plotAt(plots, x, z);
   const onDike = !plotAt(plots, x, z) && !(x >= PATH.x0 && x <= PATH.x1) && !onBridge(z) && x > CANAL.x1;
   if (besideCanal || onDike) {
+    player.digging = keys.has('KeyE');
     if (keys.has('KeyE')) digHold += dt / 2.2;
     else digHold = Math.max(0, digHold - dt * 2);
     if (digHold >= 1) {
@@ -200,6 +201,7 @@ function updateInteraction(dt: number) {
     hud.setPrompt('Nhấn giữ để đào kênh', digHold);
   } else {
     digHold = 0;
+    player.digging = false;
     hud.setPrompt(null);
   }
 }
