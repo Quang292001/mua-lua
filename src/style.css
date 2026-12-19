@@ -320,6 +320,48 @@ kbd {
   white-space: nowrap;
 }
 
+/* Nhãn bản thử nghiệm: nằm ngoài #hud nên phím H không ẩn được */
+#prototype-badge {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 6px 14px;
+  background: var(--sun);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 rgba(59, 47, 42, 0.35);
+  font-size: 13px;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#prototype-badge b {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+}
+.badge-touch {
+  display: none;
+  font-size: 12px;
+}
+@media (pointer: coarse) {
+  .badge-touch {
+    display: block;
+  }
+}
+/* Màn hẹp: khoảng giữa phía trên bị thẻ ngày và chip che, nên dời xuống góc phải dưới
+   (chỗ trống vì bảng "Việc hôm nay" đã ẩn dưới 1100px) */
+@media (max-width: 1100px) {
+  #prototype-badge {
+    top: auto;
+    left: auto;
+    right: 16px;
+    bottom: 16px;
+    transform: none;
+  }
+}
+
 #loading {
   position: fixed;
   inset: 0;
